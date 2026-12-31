@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "salesforce-development@claude-plugins-official": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor|mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/block-prod-deploy.mjs\"",
+            "timeout": 90,
+            "statusMessage": "Checking for production deploys"
+          }
+        ]
+      }
+    ]
+  }
+}
